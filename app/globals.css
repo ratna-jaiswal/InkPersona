@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter", "Inter Fallback";
+  --font-serif: "Playfair Display", "Playfair Display Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: #faf8fc;
+  --color-foreground: #1a1625;
+  --color-card: #fcfafd;
+  --color-card-foreground: #1a1625;
+  --color-popover: #fcfafd;
+  --color-popover-foreground: #1a1625;
+  --color-primary: #9b6dff;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f0ebf7;
+  --color-secondary-foreground: #2d2640;
+  --color-muted: #f3eff8;
+  --color-muted-foreground: #6b5f7a;
+  --color-accent: #f5a5c0;
+  --color-accent-foreground: #2d2640;
+  --color-destructive: #e54d4d;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e8e0f0;
+  --color-input: #f3eff8;
+  --color-ring: #9b6dff;
+  --color-chart-1: #b794f6;
+  --color-chart-2: #7dd3fc;
+  --color-chart-3: #f5a5c0;
+  --color-chart-4: #fbbf7a;
+  --color-chart-5: #86d9b8;
+  --color-sidebar: #faf8fc;
+  --color-sidebar-foreground: #1a1625;
+  --color-sidebar-primary: #9b6dff;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #f0ebf7;
+  --color-sidebar-accent-foreground: #2d2640;
+  --color-sidebar-border: #e8e0f0;
+  --color-sidebar-ring: #9b6dff;
+  --color-lavender: #c4b5fd;
+  --color-baby-blue: #bae6fd;
+  --color-rose: #fda4af;
+  --color-peach: #fed7aa;
+  --radius-sm: 0.75rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+@keyframes ink-spread {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: float 7s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.animate-ink-spread {
+  animation: ink-spread 1s ease-out forwards;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}

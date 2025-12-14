@@ -1,0 +1,14 @@
+# dependencies
+node_modules
+
+# next.js
+.next
+
+# env files
+.env
+.env.local
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+
